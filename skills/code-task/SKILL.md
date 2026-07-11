@@ -5,6 +5,7 @@ description: >-
   recebe só o link do Jira, detecta tipo automaticamente, apresenta 3
   abordagens (único gate) e roda testes + implementação + validação
   cruzada em loop de auto-correção até documentar e reter aprendizados.
+argument-hint: "<link-jira>"
 ---
 
 # /code-task
