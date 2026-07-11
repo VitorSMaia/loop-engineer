@@ -50,38 +50,35 @@ bash LoopEngineer/bootstrap/init-project.sh ./ms-auth ms-auth
 
 ## Executar tarefa
 
-Abra o microserviço no Cursor e envie:
+Abra o microserviço-alvo no Cursor/Claude Code (workspace = projeto) e rode:
 
 ```
-bug de sustentação
-Projeto: ../ms-auth
-Jira: https://sua-empresa.atlassian.net/browse/DEV-1234
+/code-task https://sua-empresa.atlassian.net/browse/DEV-1234
 ```
 
-| Campo | Formato |
-|-------|---------|
-| Tipo | `bug de sustentação` ou `feature` |
-| Projeto | `../{nome}` — irmão na mesma pasta do LoopEngineer |
-| Jira | URL com `DEV-1234` |
+Só o link é necessário — tipo (bug/feature) é detectado automaticamente. O comando para uma única vez, para você escolher entre 3 abordagens propostas; o resto (testes, implementação, validação cruzada, documentação) roda sozinho.
 
-O agente resolve `../ms-auth` → pasta-raiz/ms-auth (pai comum de LoopEngineer e dos projetos).
+## Comandos
+
+| Comando | Função |
+|---------|--------|
+| `/code-task <link-jira>` | Entry point — orquestra o fluxo completo |
 
 ## Skills
 
 | Skill | Função |
 |-------|--------|
-| loop-engineer | Orquestrador |
 | project-knowledge | Onboarding do MS |
-| jira-analyze | Análise via link Jira |
+| jira-analyze | Análise via link Jira + detecção de tipo |
+| fix-investigate | Viabilidade + 3 abordagens (único gate) |
 | branch-setup | Branch bugfix/feature |
-| fix-investigate | Investigação |
-| test-validate | Testes |
+| test-validate | Massa 1 (antes) + Massa 2 (edge cases, auto-correção) |
 | fix-implement | Implementação |
-| task-artifacts | Docs + comentário Jira |
+| task-artifacts | Docs + rationale + comentário Jira + patterns.md |
 
 ## Documentação
 
-- [Design Spec](docs/superpowers/specs/2026-07-09-loop-engineer-design.md)
+- [Design Spec](docs/superpowers/specs/2026-07-11-code-task-command-design.md)
 
 ## Branches
 
