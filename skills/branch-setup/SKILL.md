@@ -12,7 +12,6 @@ description: >-
 - `DEV-{ID}` extraído da tarefa
 - Tipo: `bug` → prefixo `bugfix/` | `feature` → prefixo `feature/`
 - Título da tarefa (para gerar slug)
-- Referência do projeto: `../{nome}` — resolver para diretório irmão na pasta-raiz
 
 ## Gerar slug
 
@@ -33,9 +32,7 @@ Exemplo: "Corrige login timeout" → `corrige-login-timeout`
 
 Exemplo: `bugfix/DEV-1234-corrige-login-timeout`
 
-## Comandos (executar no diretório resolvido do projeto)
-
-Resolver `../ms-auth` → pasta-raiz/ms-auth (ver skill `loop-engineer`).
+## Comandos (executar no workspace aberto)
 
 ```bash
 git fetch origin main
@@ -55,6 +52,6 @@ Se `git checkout -b` falhar por branch existente:
 ## Regras
 
 - Base sempre `main`
-- Regras globais (não commitar/pushar) em `loop-engineer/SKILL.md`
+- Não commitar, não pushar (regra global do fluxo `/code-task`)
 - Não usar worktree
 - Confirmar branch ativa antes de prosseguir

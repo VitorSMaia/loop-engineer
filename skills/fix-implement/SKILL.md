@@ -30,6 +30,6 @@ Solução aprovada pelo usuário. Testes preparados (se aplicável).
 
 ## Regras
 
-- Regras globais (não commitar/pushar) em `loop-engineer/SKILL.md`
+- Não commitar, não pushar, não postar no Jira (regras globais do fluxo `/code-task`)
 - Não refatorar código adjacente
 - Se encontrar bloqueio, parar e informar
