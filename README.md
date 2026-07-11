@@ -15,6 +15,18 @@ pasta-raiz/
 
 LoopEngineer e os projetos são **irmãos** — mesma pasta.
 
+## Instalar como plugin
+
+Desenvolvimento/teste (carrega só nesta sessão):
+
+```bash
+claude --plugin-dir "/caminho/para/LoopEngineer"
+```
+
+Uso local permanente (carrega sozinho toda sessão): coloque ou linke esta pasta em `~/.claude/skills/loop-engineer/`.
+
+Depois de instalado como plugin, os comandos podem aparecer com namespace — `/loop-engineer:code-task` em vez de `/code-task` — dependendo de como o Claude Code resolve o nome do plugin.
+
 ## Instalação
 
 ### Windows (PowerShell)
@@ -62,7 +74,10 @@ Só o link é necessário — tipo (bug/feature) é detectado automaticamente. O
 
 | Comando | Função |
 |---------|--------|
-| `/code-task <link-jira>` | Entry point — orquestra o fluxo completo |
+| `/code-task <link-jira>` | Entry point — orquestra o fluxo completo (análise → 3 abordagens → implementação → testes → docs) |
+| `/code-analysis [caminho]` | Analisa e sintetiza o entendimento completo do projeto |
+| `/code-analysis-security [caminho]` | Auditoria estática de segurança (código + dependências) |
+| `/code-search-bugs [caminho]` | Busca bugs — erros de lógica, edge cases, recursos vazando |
 
 ## Skills
 
