@@ -1,0 +1,15 @@
+{
+  "name": "loop-engineer",
+  "version": "1.0.0",
+  "description": "Framework para tarefas Jira com /code-task e skills modulares (jira-analyze, fix-investigate, test-validate, etc.)",
+  "author": {
+    "name": "João Maia"
+  },
+  "keywords": [
+    "jira",
+    "code-task",
+    "loop-engineer",
+    "workflow",
+    "tdd"
+  ]
+}
