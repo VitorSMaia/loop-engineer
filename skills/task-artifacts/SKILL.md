@@ -1,25 +1,28 @@
 ---
 name: task-artifacts
 description: >-
-  Gera artefatos finais da tarefa em .cursor/tasks/DEV-{ID}/,
-  atualiza development.md e gera comentário Jira para cópia manual.
+  Gera artefatos finais da tarefa em .cursor/tasks/DEV-{ID}/ (com rationale),
+  atualiza development.md, registra aprendizados em .cursor/patterns.md e
+  gera comentário Jira para cópia manual.
 ---
 
 # Task Artifacts
 
 ## Pré-condição
 
-Testes passando. Implementação concluída.
+Massa de Teste 1 + Massa de Teste 2 passando (ver `test-validate`). Implementação concluída.
 
 ## Arquivos a gerar
 
-Diretório: `{projeto}/.cursor/tasks/DEV-{ID}/`
+Diretório: `.cursor/tasks/DEV-{ID}/`
 
 | Arquivo | Template fonte |
-|---------|---------------|
+|---------|----------------|
 | `task-report.md` | `LoopEngineer/templates/task-report.md` |
 | `test-guide.md` | `LoopEngineer/templates/test-guide.md` (se não existir) |
 | `jira-comment.md` | `LoopEngineer/templates/jira-comment.md` |
+
+`task-report.md` **deve** incluir a seção **Rationale** (ver template) — justificativa técnica da abordagem escolhida entre as 3 opções de `fix-investigate`, não só a lista de mudanças.
 
 ## Atualizar base de conhecimento
 
@@ -33,30 +36,29 @@ Se novos endpoints/módulos: adicionar nas tabelas correspondentes.
 
 ### `architecture.md` — somente se novo módulo/pasta criado
 
-## Atualizar memória LoopEngineer
+## Retenção de conhecimento — `.cursor/patterns.md`
 
-### `memory/sessions/DEV-{ID}.md`
+Ao final, listar **3 regras ou padrões** aprendidos resolvendo esta tarefa (ex.: convenção de nomes descoberta, armadilha do domínio, padrão de arquitetura confirmado). Anexar em `.cursor/patterns.md` (criar com o cabeçalho abaixo se ainda não existir):
 
 ```markdown
-status: concluída
-completed_at: {ISO8601}
+# Padrões e Aprendizados
+
+> Append-only. Cada entrada é consultada por fix-investigate em tarefas futuras.
+
+## DEV-{ID} — {DATE}
+1. {regra/padrão 1}
+2. {regra/padrão 2}
+3. {regra/padrão 3}
 ```
 
-### `memory/decisions/DEV-{ID}.md`
+## Atualizar sessão
+
+`.cursor/tasks/DEV-{ID}/session.md`:
 
 ```markdown
-# Decisão — DEV-{ID}
-
-## Solução escolhida
-{texto}
-
-## Alternativas descartadas
-| Opção | Motivo |
-|-------|--------|
-| | |
-
-## Data
-{DATE}
+- fase_atual: concluída
+- status: concluída
+- concluido_em: {ISO8601}
 ```
 
 ## Comentário Jira
@@ -67,4 +69,5 @@ Gerar `jira-comment.md` em formato wiki markup. Informar ao usuário:
 
 ## Regras
 
-- Regras globais (não commitar/pushar/postar no Jira) em `loop-engineer/SKILL.md`
+- Não postar no Jira automaticamente
+- Não commitar — usuário decide o que versionar
