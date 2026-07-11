@@ -1,0 +1,16 @@
+---
+description: LoopEngineer — desenvolvimento do framework
+alwaysApply: true
+---
+
+# LoopEngineer
+
+Projetos ficam na **mesma pasta** que LoopEngineer (irmãos).
+
+```
+bug de sustentação
+Projeto: ../ms-auth
+Jira: https://sua-empresa.atlassian.net/browse/DEV-1234
+```
+
+Config: `../.claude/`

@@ -1,0 +1,4 @@
+{
+  "projectRef": "../{{SERVICE_NAME}}",
+  "serviceName": "{{SERVICE_NAME}}"
+}

@@ -1,0 +1,13 @@
+# Sessões ativas são locais — não versionar estado temporário
+memory/sessions/*.md
+!memory/sessions/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SDD progress ledger (local scratch)
+.superpowers/
+
+# Smoke test artifacts
+.tmp/
