@@ -78,7 +78,7 @@ Só o link é necessário — tipo (bug/feature) é detectado automaticamente. O
 
 ## Documentação
 
-- [Design Spec](docs/superpowers/specs/2026-07-11-code-task-command-design.md)
+- [Design Spec](docs/superpowers/specs/2026-07-09-loop-engineer-design.md)
 
 ## Branches
 
