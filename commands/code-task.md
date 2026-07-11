@@ -28,7 +28,7 @@ Roda dentro do projeto-alvo já aberto (workspace = projeto). Não precisa de `.
 7. **task-artifacts** — relatório com rationale, comentário Jira, atualiza `development.md`
 8. **task-artifacts** — retenção de conhecimento em `.cursor/patterns.md`
 
-Passos 4-8 rodam **sem pausa** depois do gate do passo 2 (exceto se o loop de auto-correção estourar 5 ciclos, ou se `branch-setup` encontrar branch duplicada).
+Passos 4-8 rodam **sem pausa** depois do gate do passo 2; o fluxo para automaticamente (requerendo intervenção manual) se o loop de auto-correção estourar 5 ciclos ou se `branch-setup` encontrar branch duplicada.
 
 ## Sessão (`.cursor/tasks/DEV-{ID}/session.md`)
 
