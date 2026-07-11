@@ -1,20 +1,22 @@
 ---
 name: fix-investigate
 description: >-
-  Investiga soluções para tarefa aprovada. Consulta base .cursor/ e
-  memory/decisions/ antes de buscar no código. Propõe opções com impacto.
+  Investiga viabilidade e soluções para tarefa entendida por jira-analyze.
+  Consulta base .cursor/ e .cursor/patterns.md antes de buscar no código.
+  Propõe exatamente 3 abordagens com impacto e viabilidade. Único gate
+  do fluxo /code-task.
 ---
 
 # Fix Investigate
 
 ## Pré-condição
 
-Entendimento e branch já aprovados/criados.
+`jira-analyze` concluído (entendimento pronto). Branch **ainda não criada** — isso só acontece depois do gate desta skill.
 
 ## Ordem de consulta
 
-1. Reaproveitar `development.md` e `architecture.md` já lidos por `jira-analyze` — não reler
-2. `LoopEngineer/memory/decisions/` — grep por palavras-chave da tarefa
+1. `.cursor/development.md` — algo similar já implementado?
+2. `.cursor/patterns.md` — regras/padrões aprendidos em tarefas anteriores (se existir)
 3. Código — **apenas** nos módulos indicados por `architecture.md`
 
 ## Busca no código
@@ -22,15 +24,22 @@ Entendimento e branch já aprovados/criados.
 - Grep por termos da tarefa, nomes de erro, endpoints afetados
 - Buscar commits recentes na área: `git log --oneline -10 -- {arquivo}`
 
+## Viabilidade
+
+Antes de listar as abordagens, registrar um veredito curto: a tarefa é viável com os recursos/arquitetura atuais? Se **não** for viável como descrita (ex.: depende de uma integração que não existe), parar aqui e reportar ao usuário em vez de inventar 3 abordagens forçadas.
+
 ## Saída
 
 ```markdown
 ## Investigação — DEV-{ID}
 
+### Viabilidade
+{viável | viável com ressalvas | inviável — motivo}
+
 ### Contexto encontrado
 - {o que já existe}
 
-### Opções
+### Abordagens (exatamente 3)
 
 | # | Abordagem | Impacto | Arquivos | Prós | Contras |
 |---|-----------|---------|----------|------|---------|
@@ -44,10 +53,15 @@ Entendimento e branch já aprovados/criados.
 
 ## Gate
 
-Aguardar aprovação da solução antes de `test-validate` / `fix-implement`.
+**Único gate do fluxo `/code-task`.** Parar e aguardar o usuário escolher A, B ou C (ou pedir ajuste) antes de prosseguir para `branch-setup`. Registrar a escolha em `session.md`:
+
+```markdown
+- abordagem_escolhida: {A|B|C — texto da abordagem}
+- fase_atual: fix-investigate
+```
 
 ## Regras
 
 - Não alterar arquivos
-- Mínimo 2 opções quando possível
+- Sempre exatamente 3 opções (a menos que a tarefa seja inviável — nesse caso, reportar e parar)
 - Recomendar sempre a de menor impacto
