@@ -1,9 +1,10 @@
 ---
 name: jira-analyze
 description: >-
-  Analisa tarefa Jira a partir do link informado pelo usuário. Busca o
-  conteúdo da URL, lê base .cursor/ do projeto antes de explorar código.
-  Produz resumo, requisitos e escopo.
+  Analisa tarefa Jira a partir do link informado pelo usuário. Detecta tipo
+  (bug/feature) automaticamente, lê base .cursor/ do projeto antes de
+  explorar código. Produz resumo, requisitos e escopo. Não pausa — segue
+  direto para fix-investigate.
 ---
 
 # Jira Analyze
@@ -11,8 +12,8 @@ description: >-
 ## Entrada
 
 - **Link Jira** (obrigatório) — ex.: `https://sua-empresa.atlassian.net/browse/DEV-1234`
-- Tipo informado: `bug de sustentação` ou `feature`
-- Referência do projeto: `../{nome}` — resolver na pasta-raiz (irmão de LoopEngineer)
+
+Sem `Tipo` nem `Projeto` como input — tipo é detectado automaticamente (ver abaixo) e o projeto é sempre o workspace aberto (sem resolução `../{nome}`).
 
 ## Obter conteúdo da tarefa
 
@@ -20,33 +21,52 @@ description: >-
 
 Regex na URL: `DEV-\d+` (ex.: `/browse/DEV-1234` → `DEV-1234`)
 
-### 2. Buscar conteúdo
+### 2. Verificar sessão existente
+
+Antes de buscar o conteúdo, checar se `.cursor/tasks/DEV-{ID}/session.md` já existe e não está marcado `status: concluída`. Se existir:
+
+- Perguntar ao usuário se quer retomar da `fase_atual` registrada ou começar do zero
+- Se retomar: pular para a fase indicada, reaproveitando o que já está salvo em `session.md`
+- Se começar do zero: sobrescrever `session.md`
+
+### 3. Buscar conteúdo
 
 1. Tentar acessar o link (fetch da página)
-2. Extrair: título, descrição, critérios de aceite, passos para reproduzir, tipo/campos visíveis
+2. Extrair: título, descrição, critérios de aceite, passos para reproduzir, **Issue Type** (campo do Jira)
 3. Se o fetch falhar (login, VPN, permissão):
    - Informar que não foi possível acessar o Jira automaticamente
    - Pedir ao usuário colar o **texto da tarefa** no chat
    - Continuar com o texto colado
 
-### 3. Registrar link na sessão
+### 4. Detectar tipo (bug/feature)
 
-Salvar URL em `LoopEngineer/memory/sessions/DEV-{ID}.md`:
+1. Campo **Issue Type** do Jira: "Bug" → `bugfix`; "Story"/"Task"/outros → `feature`
+2. Se o fetch falhou ou o campo não veio claro: heurística no título/descrição — palavras como "erro", "corrigir", "não funciona", "falha" → `bugfix`; caso contrário → `feature`
+3. Se ainda ambíguo: perguntar ao usuário antes de prosseguir para `fix-investigate`
+
+### 5. Criar/atualizar sessão
+
+Criar `.cursor/tasks/DEV-{ID}/session.md`:
 
 ```markdown
+# Sessão DEV-{ID}
 - jira_url: {url}
+- tipo: bugfix|feature
+- fase_atual: jira-analyze
+- branch: null
+- abordagem_escolhida: null
+- ciclo_correcao: 0
+- atualizado: {ISO8601}
 ```
 
 ## Ordem de leitura do projeto (OBRIGATÓRIA)
 
-1. `{projeto}/.cursor/index.md`
-2. `{projeto}/.cursor/project.md`
-3. `{projeto}/.cursor/integrations.md`
-4. `{projeto}/.cursor/development.md`
-5. `{projeto}/.cursor/architecture.md`
-6. `{projeto}/.cursor/conventions.md`
-
-Se `LoopEngineer/memory/ecosystem/microservices-map.md` existir e a tarefa mencionar outro serviço, ler também.
+1. `.cursor/index.md`
+2. `.cursor/project.md`
+3. `.cursor/integrations.md`
+4. `.cursor/development.md`
+5. `.cursor/architecture.md`
+6. `.cursor/conventions.md`
 
 Essa é a única leitura desses arquivos no fluxo — `fix-investigate` e `test-validate` reaproveitam este contexto, não releem.
 
@@ -62,7 +82,7 @@ Essa é a única leitura desses arquivos no fluxo — `fix-investigate` e `test-
 ## Entendimento — DEV-{ID}
 
 **Link:** {jira_url}
-**Tipo:** bugfix | feature
+**Tipo:** bugfix | feature (detectado automaticamente)
 **Título:** {title}
 
 ### Resumo
@@ -76,14 +96,11 @@ Essa é a única leitura desses arquivos no fluxo — `fix-investigate` e `test-
 
 ### Escopo estimado
 - Arquivos/módulos prováveis: {lista de architecture.md}
-
-### Riscos / Ambiguidades
-- {perguntas se houver}
 ```
 
-## Gate
+## Sem gate
 
-**Parar e aguardar aprovação explícita** ("ok", "aprovado", "pode seguir") antes de invocar `branch-setup`.
+Ao terminar, seguir **direto** para `fix-investigate` — não pausar aqui. O único gate do fluxo `/code-task` é depois de `fix-investigate`.
 
 ## Regras
 
