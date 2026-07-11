@@ -51,6 +51,6 @@ Roda dentro do projeto-alvo já aberto (workspace = projeto). Somente leitura �
 
 ## Regras
 
-- Não criar branch, não editar código, não commita
+- Não criar branch, não editar código, não commitar
 - Não duplicar a lógica de `project-knowledge` — invocá-la quando a base estiver ausente/desatualizada, não reimplementar a leitura de projeto
 - Se o argumento apontar para um módulo que não existe, informar e listar os módulos reais de `architecture.md`
