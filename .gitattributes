@@ -1,0 +1,14 @@
+# Repositorio vive no Linux: LF por padrao
+* text=auto eol=lf
+
+# Scripts Windows mantem CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binarios: nao normalizar
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
