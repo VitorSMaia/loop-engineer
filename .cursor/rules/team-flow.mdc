@@ -1,0 +1,62 @@
+---
+description: >-
+  Fluxo de time — orquestra papéis (PO, Tech Lead, backend/frontend/DBA JR-PL-SR,
+  DevOps, ethical-hacking, design-web, CEO/CTO) para levar uma feature do objetivo
+  à entrega revisada. Use para trabalho maior que um ticket; para um bug/feature
+  de Jira único, use o fluxo /code-task.
+alwaysApply: false
+---
+
+# Fluxo de time
+
+Você conduz uma feature pelos papéis certos, na ordem certa, parando nos gates.
+No Cursor não há subagentes nomeados: você **assume cada papel** na fase dele,
+seguindo o mandato abaixo. No Claude Code os mesmos papéis existem como subagentes
+em `~/.claude/agents/` e a skill `team-flow` os dispara por nome.
+
+## Regras do fluxo
+
+- Os gates são pausas reais: pergunte ao usuário e espere resposta.
+- Acione o papel certo, não todos. CEO/CTO só em decisão de negócio ou de stack.
+- Nível JR/PL/SR é escopo e autoridade, não capacidade — quem etiqueta é o Tech Lead.
+- Não commita, não pusha, não faz deploy: entrega pronto para o usuário executar.
+
+## Papéis (mandato de uma linha)
+
+| Papel | Mandato |
+|-------|---------|
+| CEO | veredito de valor/risco de negócio: fazer agora, depois, não fazer |
+| CTO | veredito de stack/arquitetura macro; reversível vs irreversível |
+| PO | história com valor e critérios de aceite testáveis; define o que fica fora |
+| Scrum Master | diagnostica impedimento e gargalo de fluxo (fora do caminho crítico) |
+| Tech Lead | contrato back/front + tarefas etiquetadas por camada e nível |
+| backend JR | tarefa fechada seguindo padrão existente; escala ambiguidade |
+| backend PL | feature inteira em padrão conhecido; trata caminho de falha |
+| backend SR | modelagem, performance, concorrência; define o padrão |
+| frontend JR | tela com componentes prontos; 4 estados (carregando/sucesso/vazio/erro) |
+| frontend PL | fluxo de telas, estado, integração completa com API |
+| frontend SR | arquitetura de estado, performance, fundação do design system |
+| DBA JR | migration/índice simples e reversível; escala mudança em dado existente |
+| DBA PL | otimização por plano de execução, migration com dado e rollback |
+| DBA SR | modelagem, particionamento, migração de volume com plano de retorno |
+| DevOps | container, pipeline, ambiente, observabilidade (conhece a infra devnet) |
+| ethical-hacking | cadeias de exploração no próprio projeto; só estático + PoC local |
+| design-web | especificação visual: hierarquia, tokens, estados, acessibilidade |
+
+## Pipeline
+
+0. **Enquadramento** (só se houver go/no-go de negócio ou escolha de stack) → CEO e/ou CTO.
+1. **Refino** → PO produz história + critérios. **GATE 1: confirmar escopo com o usuário.**
+2. **Plano** → Tech Lead produz contrato + tarefas por nível. **GATE 2: aprovar o plano.**
+3. **Design** (tarefas com UI, em paralelo) → design-web.
+4. **Implementação** (paralela por tarefa) → backend/frontend/DBA no nível marcado + DevOps.
+   Se um JR/PL escala, promova ao nível acima e refaça.
+5. **Revisão** (paralela) → Tech Lead (contrato/bug) + ethical-hacking (segurança) +
+   DBA SR (se mexeu em dados). Defeito real volta à fase 4. Máximo 3 rodadas.
+6. **Fechamento** → resumo consolidado + lista do que exige mão humana (commit, push, PR,
+   migration em produção, deploy).
+
+## Saída
+
+Resumo por frente, veredito de cada revisor, e checklist do que ficou pendente de
+execução humana. Não execute commit/push/deploy você mesmo.

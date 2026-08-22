@@ -2,6 +2,27 @@
 
 Framework para tarefas Jira com agentes Cursor.
 
+## Dois fluxos
+
+**`/code-task <link-jira>`** — pipeline para uma tarefa de Jira. TDD, gate unico
+(3 abordagens), auto-correcao ate 5 ciclos. Skills em `skills/`, agentes de pipeline
+em `agents/`.
+
+**`/team-flow <objetivo>`** — orquestra o **time de agentes** numa feature maior:
+PO refina (gate) -> Tech Lead planeja o contrato e as tarefas (gate) -> design-web +
+backend/frontend/DBA implementam em paralelo no nivel marcado -> Tech Lead +
+ethical-hacking revisam -> fechamento com o que exige mao humana.
+
+Os 17 papeis do time vivem em `~/.claude/agents/` (globais do Claude Code): `ceo`,
+`cto`, `product-owner`, `scrum-master`, `techlead-fullstack`, `backend-{jr,pl,sr}`,
+`frontend-{jr,pl,sr}`, `dba-{jr,pl,sr}`, `devops`, `ethical-hacking`, `design-web`.
+No **Cursor**, o mesmo fluxo esta em `.cursor/rules/team-flow.mdc` com os mandatos
+inline (o Cursor nao registra subagentes nomeados).
+
+> Dependencia: `/team-flow` no Claude Code precisa dos 17 agentes instalados em
+> `~/.claude/agents/`. Sem eles, use a variante Cursor (papeis inline) ou instale-os.
+
+
 ## Estrutura (tudo na mesma pasta-raiz)
 
 ```

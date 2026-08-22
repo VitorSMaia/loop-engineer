@@ -1,0 +1,20 @@
+{
+  "name": "loop-engineer",
+  "displayName": "LoopEngineer",
+  "version": "1.1.0",
+  "description": "Framework de engenharia: pipeline /code-task para tarefas de Jira (TDD, gate único) e fluxo de time que orquestra papéis (PO, Tech Lead, backend/frontend/DBA, DevOps, ethical-hacking, design-web) numa feature ponta a ponta.",
+  "author": {
+    "name": "João Maia"
+  },
+  "keywords": [
+    "jira",
+    "code-task",
+    "team-flow",
+    "agents",
+    "loop-engineer",
+    "workflow",
+    "tdd",
+    "security",
+    "analysis"
+  ]
+}

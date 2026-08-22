@@ -1,15 +1,20 @@
 {
   "name": "loop-engineer",
-  "version": "1.0.0",
-  "description": "Framework para tarefas Jira com /code-task e skills modulares (jira-analyze, fix-investigate, test-validate, etc.)",
+  "displayName": "LoopEngineer",
+  "version": "1.1.0",
+  "description": "Framework de engenharia: pipeline /code-task para tarefas de Jira (TDD, gate único) e /team-flow que orquestra o time de agentes (PO, Tech Lead, backend/frontend/DBA, DevOps, ethical-hacking, design-web) numa feature ponta a ponta.",
   "author": {
     "name": "João Maia"
   },
   "keywords": [
     "jira",
     "code-task",
+    "team-flow",
+    "agents",
     "loop-engineer",
     "workflow",
-    "tdd"
+    "tdd",
+    "security",
+    "analysis"
   ]
 }
