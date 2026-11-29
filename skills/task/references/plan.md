@@ -13,26 +13,28 @@ Inviável: pare aqui, explique o que falta e sugira o que tornaria viável. Não
 
 ## 2. Abordagens
 
-- Padrão: **3** abordagens realmente diferentes (não variações de nome).
+- Padrão: **2 ou 3** abordagens realmente diferentes (não variações de nome).
 - Tarefa pequena (um arquivo, mudança óbvia, sem decisão de design): **1** abordagem.
 
 ```markdown
 ## Plano — <id>
 
 Viabilidade: <veredito>
+Impacto em comportamento existente: <o que muda para quem já usa, ou "nenhum">
+Alertas da fonte: <...ou "nenhum">
 
-| # | Abordagem | O que muda | Arquivos | Risco | Esforço |
-|---|---|---|---|---|---|
-| A | | | | baixo\|médio\|alto | P\|M\|G |
-| B | | | | | |
-| C | | | | | |
+| # | Abordagem | O que muda | Arquivos | Risco | Esforço | Viável |
+|---|---|---|---|---|---|---|
+| A | | | | baixo\|médio\|alto | P\|M\|G | sim\|com ressalvas\|não |
+| B | | | | | | |
+| C | | | | | | |
 
 **Recomendo <X>** porque <motivo ligado ao projeto, não genérico>.
 
 Critérios de aceite:
 1. ...
 
-Branch: `<tipo>/<id>-<slug>`
+Branch: `<nome conforme references/session.md>`
 ```
 
 Na recomendação, prefira a menor mudança que cumpre os critérios e segue as convenções do `knowledge.md`.

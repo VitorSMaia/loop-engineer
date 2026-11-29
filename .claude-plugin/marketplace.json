@@ -8,7 +8,7 @@
     {
       "name": "loop-engineer",
       "source": "./",
-      "description": "/loop: qualquer tarefa de engenharia de ponta a ponta, com um único gate e verificação independente."
+      "description": "/loop-engineer:task: qualquer tarefa de engenharia de ponta a ponta, com um único gate e verificação independente."
     }
   ]
 }

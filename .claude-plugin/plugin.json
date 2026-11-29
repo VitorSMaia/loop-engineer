@@ -1,7 +1,7 @@
 {
   "name": "loop-engineer",
   "version": "2.0.0",
-  "description": "/loop: executa qualquer tarefa de engenharia de ponta a ponta — entende, propõe abordagens com um único gate, implementa com testes, verifica com subagentes independentes e entrega commits prontos para PR.",
+  "description": "/loop-engineer:task: executa qualquer tarefa de engenharia de ponta a ponta — entende, propõe abordagens com um único gate, implementa com testes, verifica com subagentes independentes e entrega commits prontos para PR.",
   "author": {
     "name": "João Maia"
   },

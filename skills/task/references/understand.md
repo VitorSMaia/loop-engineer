@@ -6,7 +6,7 @@ Objetivo: saber o suficiente para agir sem chutar.
 
 Se `.loop/knowledge.md` existir, leia inteiro antes de abrir código. Ele diz stack, comandos e armadilhas já conhecidas.
 
-Se não existir, crie a partir do que descobrir neste passo:
+Se não existir, ou tiver só a linha `versionar_loop`, preencha com o modelo abaixo (mantendo `versionar_loop`), a partir do que descobrir neste passo:
 
 ```markdown
 # Conhecimento do projeto
@@ -55,6 +55,7 @@ Grave os comandos em `session.md` (`comandos:`).
 - Comece pelo escopo da ficha. Sem escopo: `git ls-files` + grep pelos termos da tarefa (nomes de erro, endpoints, entidades).
 - `git log --oneline -10 -- <arquivo>` nos arquivos centrais para ver mudanças recentes.
 - Leia o código que a tarefa toca e quem chama esse código. Pare quando conseguir explicar o fluxo de ponta a ponta.
+- Liste o comportamento existente que a tarefa altera ou remove (endpoint, campo, assinatura pública, formato de saída, config) e quem depende dele.
 
 ## 4. Saída por tipo
 
@@ -100,7 +101,7 @@ Relatório em `.loop/tasks/<id>/report.md` e no chat:
 Análise estática apenas: não execute ataques nem testes de invasão.
 
 1. Dependências: rode a ferramenta do ecossistema se existir (`npm audit --omit=dev`, `composer audit`, `pip-audit`). Se não existir, liste as dependências e diga que a checagem de CVE não foi feita.
-2. Segredos: grep por chaves, tokens e senhas em arquivos versionados (`git ls-files`), incluindo histórico recente (`git log -p -5`).
+2. Segredos: grep por chaves, tokens e senhas em arquivos versionados (`git ls-files`), incluindo histórico recente (`git log -p -5`). Cite `arquivo:linha` e mascare o valor (só os 4 primeiros caracteres).
 3. Código: entradas HTTP, queries, deserialização, upload, auth/authz, CORS/CSRF, criptografia.
 
 ```markdown

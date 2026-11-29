@@ -3,17 +3,18 @@
 Plugin do Claude Code que conduz uma tarefa de engenharia do começo ao fim, como um engenheiro sênior faria: entende antes de mexer, decide com você uma única vez e entrega algo verificado por quem não implementou.
 
 ```
-/loop corrigir timeout no login quando o token expira
-/loop https://github.com/acme/api/issues/42
-/loop https://empresa.atlassian.net/browse/DEV-1234
-/loop procure bugs em src/payments
-/loop como funciona a validação de assinatura?
+/loop-engineer:task corrigir timeout no login quando o token expira
+/loop-engineer:task https://github.com/acme/api/issues/42
+/loop-engineer:task https://empresa.atlassian.net/browse/DEV-1234
+/loop-engineer:task procure bugs em src/payments
+/loop-engineer:task como funciona a validação de assinatura?
 ```
 
 ## Instalar
 
 ```
-/plugin install loop-engineer --marketplace joaovitorsmaia1/loop-engineer
+/plugin marketplace add joaovitorsmaia1/loop-engineer
+/plugin install loop-engineer@loop-engineer
 ```
 
 Desenvolvimento local, a partir de um clone:
@@ -23,7 +24,7 @@ Desenvolvimento local, a partir de um clone:
 /plugin install loop-engineer@loop-engineer
 ```
 
-Depois de instalado, o comando aparece como `/loop` (ou `/loop-engineer:loop`).
+Depois de instalado, o comando é `/loop-engineer:task`. O `/loop` sozinho é o loop nativo do Claude Code (execução recorrente), não este plugin.
 
 ## Como funciona
 
@@ -52,8 +53,8 @@ Na primeira execução o loop pergunta se `.loop/` deve ser versionado ou ignora
 ## Estrutura do plugin
 
 ```
-skills/loop/SKILL.md         entrada e roteamento
-skills/loop/references/      uma instrução por fase, lida só quando a fase começa
+skills/task/SKILL.md         entrada e roteamento
+skills/task/references/      uma instrução por fase, lida só quando a fase começa
 agents/verifier.md           confere critérios com evidência
 agents/reviewer.md           revisa o diff
 ```

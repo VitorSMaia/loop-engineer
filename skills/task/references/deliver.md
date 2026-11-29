@@ -35,10 +35,10 @@ Acrescente ao `.loop/knowledge.md` só o que vai ajudar a próxima tarefa e aind
 
 Se o arquivo passar de ~150 linhas, consolide: junte duplicados, remova o que ficou desatualizado, mantenha as seções.
 
-Se `versionar_loop: sim`, commite `.loop/` com `docs(loop): update knowledge for <id>`.
-
 ## 3. Fechar a sessão
 
 `session.md`: `fase_atual: deliver`, `status: concluida`, `atualizado`.
+
+Se `versionar_loop: sim`, commite `.loop/` com `docs(loop): update knowledge for <id>` (depois de fechar a sessão).
 
 Lembre o usuário que push e PR ficam com ele.
