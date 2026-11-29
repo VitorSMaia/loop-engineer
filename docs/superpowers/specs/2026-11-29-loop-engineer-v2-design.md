@@ -89,7 +89,9 @@ Removidos: `skills/compound-engineering/`, as 11 skills atuais (`branch-setup`, 
 ```
 .loop/
 ├── knowledge.md
-└── tasks/<id>/session.md
+└── tasks/<id>/
+    ├── session.md
+    └── report.md      só em tarefas só leitura
 ```
 
 - `<id>`: id do Jira ou issue quando existir (`DEV-123`, `gh-42`); para texto livre, `AAAA-MM-DD-<slug>`.
@@ -119,7 +121,7 @@ Só rodam em tarefas que mudam código.
 2. Três cenários de fumaça com `claude -p` numa cópia descartável do `webhook-receiver`:
    - pergunta ("como a assinatura é validada?"): resposta, nenhum arquivo alterado, nenhuma branch;
    - análise ("procure bugs em src/"): relatório, nenhum arquivo alterado;
-   - bug pequeno, com a abordagem já informada na entrada para passar pelo gate em modo headless: branch criada, commit, testes verdes, resumo.
+   - tarefa pequena (feature `GET /health`), com a abordagem já informada na entrada para passar pelo gate em modo headless: branch criada, commits, testes verdes, resumo.
 3. Resultados registrados no plan. Eval formal com `claude plugin eval` fica para depois.
 
 ## Organização do `~/.claude`
