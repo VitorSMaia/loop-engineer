@@ -1,0 +1,14 @@
+{
+  "name": "loop-engineer",
+  "description": "Marketplace do plugin loop-engineer.",
+  "owner": {
+    "name": "João Maia"
+  },
+  "plugins": [
+    {
+      "name": "loop-engineer",
+      "source": "./",
+      "description": "/loop: qualquer tarefa de engenharia de ponta a ponta, com um único gate e verificação independente."
+    }
+  ]
+}
