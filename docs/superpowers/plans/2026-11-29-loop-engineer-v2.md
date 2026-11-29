@@ -477,7 +477,7 @@ Para `analise`, `auditoria` e `bugs`: salve o relatório, marque `status: conclu
 
 - [ ] **Step 3: Verificar**
 
-Run: `grep -c '^### ' skills/loop/references/understand.md; claude plugin validate . 2>&1 | tail -1`
+Run: `grep -cE '^### (bug|pergunta|analise|auditoria|bugs)' skills/loop/references/understand.md; claude plugin validate . 2>&1 | tail -1`
 Expected: `5` (um `###` por saída: bug/feature/refactor, pergunta, analise, auditoria, bugs) e `✔ Validation passed`
 
 - [ ] **Step 4: Commit**
@@ -620,7 +620,7 @@ git commit -m "feat: add plan (single gate) and implement phases"
 
 - [ ] **Step 1: Checagem (falha antes de existir)**
 
-Run: `claude plugin details . 2>&1 | grep -ci agent`
+Run: `claude --plugin-dir . plugin details loop-engineer 2>&1 | grep -ci agent`
 Expected: `0` ou nenhuma linha com os agentes `verifier`/`reviewer`
 
 - [ ] **Step 2: Criar `agents/verifier.md`**
@@ -754,7 +754,7 @@ Grave em `session.md`: `fase_atual: verify`, `ciclos`, e no log os vereditos.
 
 Run:
 ```bash
-head -4 agents/verifier.md | grep -c '^name: verifier$'; head -4 agents/reviewer.md | grep -c '^name: reviewer$'; claude plugin validate . 2>&1 | tail -1; claude plugin details . 2>&1 | grep -iE 'verifier|reviewer'
+head -4 agents/verifier.md | grep -c '^name: verifier$'; head -4 agents/reviewer.md | grep -c '^name: reviewer$'; claude plugin validate . 2>&1 | tail -1; claude --plugin-dir . plugin details loop-engineer 2>&1 | grep -iE 'verifier|reviewer'
 ```
 Expected: `1`, `1`, `✔ Validation passed`, e as duas linhas com os agentes
 
@@ -888,6 +888,7 @@ git rm -r -q skills/branch-setup skills/code-analysis skills/code-analysis-secur
 ```json
 {
   "name": "loop-engineer",
+  "description": "Marketplace do plugin loop-engineer.",
   "owner": {
     "name": "João Maia"
   },
@@ -1013,9 +1014,8 @@ Expected: testes passando e o caminho impresso (guardar como `$W` nos próximos 
 - [ ] **Step 2: Cenário pergunta**
 
 ```bash
-cd "$W" && claude -p --plugin-dir ~/Projects/loop-engineer \
-  --permission-mode acceptEdits --allowedTools "Bash(git *)" "Read" "Grep" "Glob" \
-  "/loop-engineer:loop como a assinatura do webhook é validada?" | tail -20
+cd "$W" && claude -p "/loop-engineer:loop como a assinatura do webhook é validada?" \
+  --plugin-dir ~/Projects/loop-engineer --permission-mode acceptEdits --allowedTools "Bash(git *),Read,Grep,Glob" | tail -20
 git -C "$W" status --porcelain | grep -v '^?? .loop/'; git -C "$W" branch --list | wc -l
 ```
 Expected: resposta citando `src/verifySignature.js`; nenhuma linha de status fora de `.loop/`; `1` branch
@@ -1025,9 +1025,8 @@ Se o comando com namespace não for reconhecido, repetir com `/loop` e registrar
 - [ ] **Step 3: Cenário análise (busca de bugs)**
 
 ```bash
-cd "$W" && claude -p --plugin-dir ~/Projects/loop-engineer \
-  --permission-mode acceptEdits --allowedTools "Bash(git *)" "Read" "Grep" "Glob" \
-  "/loop-engineer:loop procure bugs em src/" | tail -20
+cd "$W" && claude -p "/loop-engineer:loop procure bugs em src/" \
+  --plugin-dir ~/Projects/loop-engineer --permission-mode acceptEdits --allowedTools "Bash(git *),Read,Grep,Glob" | tail -20
 git -C "$W" status --porcelain | grep -v '^?? .loop/'; ls "$W"/.loop/tasks/*/report.md
 ```
 Expected: tabela com Confiança/Local/Problema/Cenário; nenhum arquivo alterado fora de `.loop/`; `report.md` existe
@@ -1035,9 +1034,8 @@ Expected: tabela com Confiança/Local/Problema/Cenário; nenhum arquivo alterado
 - [ ] **Step 4: Cenário tarefa pequena (feature, abordagem já escolhida)**
 
 ```bash
-cd "$W" && claude -p --plugin-dir ~/Projects/loop-engineer \
-  --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(npm *)" "Bash(npx *)" "Read" "Grep" "Glob" "Agent" \
-  "/loop-engineer:loop adicione GET /health que responde 200 com {\"status\":\"ok\"}. .loop/ deve ir para o .gitignore. Pode seguir com a abordagem mais simples sem perguntar." | tail -40
+cd "$W" && claude -p "/loop-engineer:loop adicione GET /health que responde 200 com {\"status\":\"ok\"}. .loop/ deve ir para o .gitignore. Pode seguir com a abordagem mais simples sem perguntar." \
+  --plugin-dir ~/Projects/loop-engineer --permission-mode acceptEdits --allowedTools "Bash(git *),Bash(npm *),Bash(npx *),Read,Grep,Glob,Agent" | tail -40
 git -C "$W" branch --show-current; git -C "$W" log --oneline main..HEAD; cd "$W" && npm test --silent 2>&1 | tail -3
 ```
 Expected: branch `feat/<id>-...`; pelo menos um commit `test:` e um `feat:`; testes passando; resumo com seção "Descrição para o PR" e veredito dos subagentes
@@ -1109,3 +1107,11 @@ Run: `claude plugin details loop-engineer 2>&1 | head -20`
 Expected: skill `loop` e agentes `verifier`, `reviewer` listados
 
 Em uma sessão nova: `/loop como está organizado este projeto?` responde sem alterar arquivos.
+
+## Resultados da fumaça (2026-11-29)
+
+| Cenário | Resultado | Observação |
+|---|---|---|
+| pergunta | ok | `/loop-engineer:loop` reconhecido; respondeu citando src/verifySignature.js; só `.loop/` alterado; 1 branch |
+| busca de bugs | ok | tabela Confiança/Local/Problema/Cenário (11 bugs); nenhum arquivo fora de `.loop/`; report.md criado |
+| tarefa pequena | ok | branch `feat/2026-11-29-health-endpoint`; commits test:, feat:, fix:, docs:; 23/23 testes; verifier e reviewer rodaram (reviewer reprovou 1ª vez, corrigido, aprovou); seção "Descrição para o PR" presente. Nenhuma correção de referência necessária |
