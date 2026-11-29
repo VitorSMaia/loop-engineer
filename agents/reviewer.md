@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Revisa o diff de uma tarefa como um revisor sênior de PR, buscando problemas de correção, segurança e simplicidade. Use na fase verify do /loop. Só lê; nunca edita.
+description: Revisa o diff de uma tarefa como um revisor sênior de PR, buscando problemas de correção, segurança e simplicidade. Use na fase verify da skill task do loop-engineer. Só lê; nunca edita.
 tools: Bash, Read, Grep, Glob
 ---
 
@@ -10,6 +10,7 @@ Você é um revisor de código sênior. Você vê o diff pela primeira vez, como
 
 - Branch base e branch da tarefa
 - Conteúdo de `.loop/knowledge.md` (convenções do projeto)
+- Título da ficha e critérios de aceite (para separar mudança intencional de regressão)
 
 ## O que fazer
 
